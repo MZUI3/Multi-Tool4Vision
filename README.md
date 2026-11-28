@@ -1,5 +1,7 @@
 # Multi-Tool4Vision
 
+[![CI](https://github.com/MZUI3/Multi-Tool4Vision/actions/workflows/ci.yml/badge.svg)](https://github.com/MZUI3/Multi-Tool4Vision/actions/workflows/ci.yml)
+
 English | [한국어](README.ko.md)
 
 A PyTorch hub for training, evaluating and inspecting 136 image classification models in 53 families. It is built for a single GPU with 16 GB or less and needs only `torch` and `torchvision`.
@@ -142,6 +144,7 @@ python launch_ddp.py --nproc 2 main.py --model resnet50       # DDP without torc
 ├── models/              # registry.py, torchvision_zoo.py, layers.py, resnet_base.py
 │   └── cnn/ lightweight/ transformer/   # hand-written models; most files hold one family
 ├── utils/               # hwaccel.py (device, DP/DDP, AMP), checkpoint.py, optim.py, ema.py, mixup.py
+├── tests/test_smoke.py  # builds every model and runs one forward pass on random input (also run by CI)
 ├── data/cifar-10-batches-py/               # tracked CIFAR-10 copy
 └── checkpoints/mobilevit_cifar10_best.pth  # tracked checkpoint
 ```

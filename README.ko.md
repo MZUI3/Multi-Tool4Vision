@@ -1,5 +1,7 @@
 # Multi-Tool4Vision
 
+[![CI](https://github.com/MZUI3/Multi-Tool4Vision/actions/workflows/ci.yml/badge.svg)](https://github.com/MZUI3/Multi-Tool4Vision/actions/workflows/ci.yml)
+
 [English](README.md) | 한국어
 
 이미지 분류 모델 136개(53개 계열)를 학습·평가하고 구조를 확인하는 PyTorch 저장소입니다. 16GB 이하 GPU 한 장을 기준으로 만들었고, `torch`와 `torchvision`만 있으면 됩니다.
@@ -142,6 +144,7 @@ python launch_ddp.py --nproc 2 main.py --model resnet50       # torchrun 없이 
 ├── models/              # registry.py, torchvision_zoo.py, layers.py, resnet_base.py
 │   └── cnn/ lightweight/ transformer/   # 직접 구현한 모델, 대부분 파일 하나에 계열 하나
 ├── utils/               # hwaccel.py(장치, DP/DDP, AMP), checkpoint.py, optim.py, ema.py, mixup.py
+├── tests/test_smoke.py  # 모든 모델을 만들어 랜덤 입력으로 forward 한 번 실행(CI에서도 실행)
 ├── data/cifar-10-batches-py/               # 저장소에 포함된 CIFAR-10 사본
 └── checkpoints/mobilevit_cifar10_best.pth  # 저장소에 포함된 체크포인트
 ```
