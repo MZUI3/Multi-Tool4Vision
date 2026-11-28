@@ -1,6 +1,8 @@
 # Multi-Tool4Vision
 
 [![CI](https://github.com/MZUI3/Multi-Tool4Vision/actions/workflows/ci.yml/badge.svg)](https://github.com/MZUI3/Multi-Tool4Vision/actions/workflows/ci.yml)
+![PyTorch 2.3+](https://img.shields.io/badge/PyTorch-2.3%2B-EE4C2C?logo=pytorch&logoColor=white)
+[![License: MIT](https://img.shields.io/github/license/MZUI3/Multi-Tool4Vision)](LICENSE)
 
 [English](README.md) | 한국어
 
