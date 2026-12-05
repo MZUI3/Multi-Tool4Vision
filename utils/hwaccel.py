@@ -1,4 +1,4 @@
-"""Hardware acceleration shared by the CV hub (Mutli-Tool4Vision) and the RL hub (rlzoo).
+"""Hardware acceleration shared by the CV hub (Multi-Tool4Vision) and the RL hub (rlzoo).
 
 THIS FILE IS BYTE-IDENTICAL IN BOTH PROJECTS. Edit one copy and copy it over the other
 (``utils/hwaccel.py`` in the CV hub, ``rlzoo/common/hwaccel.py`` in rlzoo).

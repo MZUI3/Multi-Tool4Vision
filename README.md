@@ -15,8 +15,8 @@ A PyTorch hub for training, evaluating and inspecting 136 image classification m
 ## Quick start
 
 ```bash
-git clone https://github.com/MZUI3/Mutli-Tool4Vision.git
-cd Mutli-Tool4Vision
+git clone https://github.com/MZUI3/Multi-Tool4Vision.git
+cd Multi-Tool4Vision
 pip install -r requirements.txt
 python main.py --model resnet18 --dataset cifar10 --epochs 10
 python main.py --mode eval --model mobilevit --checkpoint-path checkpoints/mobilevit_cifar10_best.pth
@@ -132,7 +132,7 @@ python launch_ddp.py --nproc 2 main.py --model resnet50       # DDP without torc
 - `--batch-size` is the batch per step on a single device. Under `dp` it is the total batch, split across the GPUs. Under ddp it is the batch per process, so the global batch is the process count × `--batch-size`. With `--multi-scale` it is the batch at `--resize`, and all ranks use the same resolution sequence.
 - `dp` needs two or more CUDA devices and otherwise runs on one device; `--gpu-ids` defaults to all visible GPUs. A torchrun launch selects ddp automatically, and each rank uses the GPU of its local rank (choose GPUs with `CUDA_VISIBLE_DEVICES`). With `--device cpu` or without CUDA, the ranks run on CPU with gloo instead of NCCL. Only rank 0 logs and saves, and validation is split across ranks without padding.
 - `launch_ddp.py` starts the processes itself with `RANK`, `WORLD_SIZE`, `LOCAL_RANK`, `MASTER_ADDR` and `MASTER_PORT` set. Use it where `torchrun` is missing or broken, such as Windows builds without libuv.
-- The hardware flags and `utils/hwaccel.py` are the same as in [Mutli-Tool4RL](https://github.com/MZUI3/Mutli-Tool4RL).
+- The hardware flags and `utils/hwaccel.py` are the same as in [Multi-Tool4RL](https://github.com/MZUI3/Multi-Tool4RL).
 
 ## Project structure
 

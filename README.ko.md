@@ -15,8 +15,8 @@
 ## 빠른 시작
 
 ```bash
-git clone https://github.com/MZUI3/Mutli-Tool4Vision.git
-cd Mutli-Tool4Vision
+git clone https://github.com/MZUI3/Multi-Tool4Vision.git
+cd Multi-Tool4Vision
 pip install -r requirements.txt
 python main.py --model resnet18 --dataset cifar10 --epochs 10
 python main.py --mode eval --model mobilevit --checkpoint-path checkpoints/mobilevit_cifar10_best.pth
@@ -132,7 +132,7 @@ python launch_ddp.py --nproc 2 main.py --model resnet50       # torchrun 없이 
 - `--batch-size`는 장치 하나일 때 스텝당 배치입니다. `dp`에서는 여러 GPU에 나눠지는 전체 배치이고, ddp에서는 프로세스당 배치라서 전체 배치는 프로세스 수 × `--batch-size`입니다. `--multi-scale`에서는 `--resize` 해상도 기준의 배치이고, 모든 랭크가 같은 해상도 순서를 씁니다.
 - `dp`는 CUDA 장치가 두 개 이상 필요하며, 아니면 장치 하나로 돌아갑니다. `--gpu-ids`의 기본값은 보이는 모든 GPU입니다. torchrun으로 실행하면 ddp가 자동으로 선택되고, 각 랭크는 자기 로컬 랭크의 GPU를 씁니다(GPU는 `CUDA_VISIBLE_DEVICES`로 고릅니다). `--device cpu`이거나 CUDA가 없으면 NCCL 대신 gloo로 CPU에서 돌아갑니다. 로그 출력과 저장은 랭크 0만 하고, 검증 데이터는 패딩 없이 랭크들에 나눕니다.
 - `launch_ddp.py`는 `RANK`, `WORLD_SIZE`, `LOCAL_RANK`, `MASTER_ADDR`, `MASTER_PORT`를 설정해 프로세스를 직접 띄웁니다. libuv 없이 빌드된 Windows 버전처럼 `torchrun`이 없거나 동작하지 않는 환경에서 쓰세요.
-- 하드웨어 플래그와 `utils/hwaccel.py`는 [Mutli-Tool4RL](https://github.com/MZUI3/Mutli-Tool4RL)과 같습니다.
+- 하드웨어 플래그와 `utils/hwaccel.py`는 [Multi-Tool4RL](https://github.com/MZUI3/Multi-Tool4RL)과 같습니다.
 
 ## 프로젝트 구조
 
